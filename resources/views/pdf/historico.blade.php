@@ -251,7 +251,18 @@
                         {{' Em: ' }}{{ \Carbon\Carbon::parse($user_issue_date)->format('d/m/Y') }}
                     </td>
                     <td style="padding: 4px;">
-                        {{' Validade: ' }}{{ \Carbon\Carbon::parse($user_valid_to)->format('d/m/Y') }}
+                        @php
+                            $validadeFormatada = $user_valid_to;
+
+                            if (!empty($user_valid_to) && $user_valid_to !== 'Indeterminada') {
+                                try {
+                                    $validadeFormatada = \Carbon\Carbon::parse($user_valid_to)->format('d/m/Y');
+                                } catch (\Throwable $e) {
+                                    $validadeFormatada = $user_valid_to;
+                                }
+                            }
+                        @endphp
+                        {{' Validade: ' }}{{ $validadeFormatada }}
                     </td>
                 </tr>
             </table>
@@ -274,11 +285,11 @@
                 }
             @endphp
             @if ($nivelEnsino=="EMAF") 
-                Certificamos que <strong>{{ $userData->name }}</strong>, {{ $concluido }} o Ensino Médio de Educação de Jovens e Adultos Anos Finais no ano de <strong>{{ $anoConclusao }}</strong>, de acordo com a Lei Federal Nº 9.394 de 20 de dezembro de de 1996 e com o disposto no Regimento Escolar, tendo obtido os seguintes resultados constantes neste Histórico de Conclusão.
+                Certificamos que <strong>{{ $userData->name }}</strong>, {{ $concluido }} o Ensino Médio Anos Finais de Educação de Jovens e Adultos no ano de <strong>{{ $anoConclusao }}</strong>, de acordo com a Lei Federal Nº 9.394 de 20 de dezembro de de 1996 e com o disposto no Regimento Escolar, tendo obtido os seguintes resultados constantes neste Histórico de Conclusão.
             @elseif ($nivelEnsino=="EFSF")
-                    Certificamos que <strong>{{ $userData->name }}</strong>, {{ $concluido }} o Ensino Fundamental de Educação de Jovens e Adultos Séries Finais no ano de <strong>{{ $anoConclusao }}</strong>, de acordo com a Lei Federal Nº 9.394 de 20 de dezembro de de 1996 e com o disposto no Regimento Escolar, tendo obtido os seguintes resultados constantes neste Histórico de Conclusão.
+                    Certificamos que <strong>{{ $userData->name }}</strong>, {{ $concluido }} o Ensino Fundamental Séries Finais de Educação de Jovens e Adultos no ano de <strong>{{ $anoConclusao }}</strong>, de acordo com a Lei Federal Nº 9.394 de 20 de dezembro de de 1996 e com o disposto no Regimento Escolar, tendo obtido os seguintes resultados constantes neste Histórico de Conclusão.
             @elseif ($nivelEnsino=="EFSI")
-                Certificamos que <strong>{{ $userData->name }}</strong>, {{ $concluido }} o Ensino Fundamental de Educação de Jovens e Adultos Séries Iniciais no ano de <strong>{{ $anoConclusao }}</strong>, de acordo com a Lei Federal Nº 9.394 de 20 de dezembro de de 1996 e com o disposto no Regimento Escolar, tendo obtido os seguintes resultados constantes neste Histórico de Conclusão.
+                Certificamos que <strong>{{ $userData->name }}</strong>, {{ $concluido }} o Ensino Fundamental Séries Iniciais de Educação de Jovens e Adultos no ano de <strong>{{ $anoConclusao }}</strong>, de acordo com a Lei Federal Nº 9.394 de 20 de dezembro de de 1996 e com o disposto no Regimento Escolar, tendo obtido os seguintes resultados constantes neste Histórico de Conclusão.
             @endif
         </p>
 

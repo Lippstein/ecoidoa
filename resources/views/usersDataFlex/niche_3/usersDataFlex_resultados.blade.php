@@ -3,17 +3,17 @@
 @section('content')
     <div class="container">
         <div class="py-2 mb-4 rounded">
-            <h4 class="text-center">Perfil do Usuário - Nicho {{ $niche_id }}</h4>
+            <h4 class="text-center">CENTRAL DE RESULTADOS UFCSPA5 - Nicho: {{ $niche_id }}</h4>
         </div>
         <div class="d-flex justify-content-end gap-2 mb-3">
             @if (Auth::user()->level >= 5)
+                <a href="{{ route('usersDataFlex_edit.show', ['id' => $userDataFlex->id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Rateio</a>
                 <button type="button" class="btn btn-warning" onclick="toggleReadonly()">
                     Habilitar Edição
                 </button>
                 <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info">Lista de Perfis</a>
-                <a href="{{ route('usersDataFlex_edit.show', ['id' => $userDataFlex->id]) }}" class="btn btn-info">Editar Perfil</a>
             @else
-                <a href="{{ route('usersDataFlex_edit.show', ['id' => $userDataFlex->id]) }}" class="btn btn-info">Editar Perfil</a>
+                <a href="{{ route('usersDataFlex_edit.show', ['id' => $userDataFlex->id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Rateio</a>
             @endif
         </div>
         <div class="row mb-2">

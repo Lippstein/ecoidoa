@@ -3,8 +3,6 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
-/// IDOA OOOOOOOOOOOOOOO
-
 define('LARAVEL_START', microtime(true));
 
 // Maintenance mode?

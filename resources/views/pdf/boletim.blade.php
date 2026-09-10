@@ -61,6 +61,7 @@
     $ak4EMAFConclusion = isset($data['ak4EMAFConclusion']) ? $data['ak4EMAFConclusion'] : '';
     $ak4EMAFObs = isset($data['ak4EMAFObs']) ? $data['ak4EMAFObs'] : '';
 
+    // dd($conclusionCertificationEMAF, $conclusionCertificationEFSF, $conclusionCertificationEFSI);
 
     $niche_name = isset($nicheData->niche) ? $nicheData->niche : '';
     $niche_data = $nicheData->niche_data;
@@ -142,6 +143,14 @@
 
     $profile_image = isset($user_dataDoc['profile_image']) ? $user_dataDoc['profile_image'] : '';
 
+    $userPhotoPath = null;
+    if (!empty($profile_image)) {
+        if (file_exists(public_path('storage/' . $profile_image))) {
+            $userPhotoPath = public_path('storage/' . $profile_image);
+        } elseif (file_exists(storage_path('app/public/' . $profile_image))) {
+            $userPhotoPath = storage_path('app/public/' . $profile_image);
+        }
+    }
 @endphp
 
 <!doctype html>
@@ -241,7 +250,9 @@
                                     <strong>{{ "REPÚBLICA FEDERATIVA DO BRASIL" }}<br>{{ "ESTADO DO RIO GRANDE DO SUL" }}<br>{{ "SECRETARIA DE ESTADO DA EDUCAÇÃO" }}</strong>
                                 </td>
                                 <td style="padding: 4px; text-align: center;">
-                                    <img src="{{ public_path('storage/' . $profile_image) }}" alt="Logo" style="height:80px;">
+                                    @if($userPhotoPath)
+                                        <img src="{{ $userPhotoPath }}" alt="Foto" style="height:80px;">
+                                    @endif
                                 </td>
                             </tr>
                         </table>
@@ -264,6 +275,7 @@
                         </table>
                     </div>
                     <div class="row mb-2">
+                        <?php $boletim = "BOLETIM"; ?>
                         @if($conclusionCertificationEMAF == "Cursando")
                             <?php $boletim = "BOLETIM<br>ENSINO MÉDIO"; ?>
                         @endif
@@ -420,20 +432,20 @@
                                     <tr>
                                         <td style="padding: 2px; width:120px; border: 1px solid #000;">Componente</td>
                                         <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"><small>Data<br>APR/REP</small></td>
-                                        <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"><small>Rúb.<br>Prof.</small></td>
+                                        <td style="padding: 2px; width:37px; text-align:center; border: 1px solid #000;"><small>Rúb.<br>Prof.</small></td>
                                         <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"><small>Data<br>APR/REP</small></td>
-                                        <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"><small>Rúb.<br>Prof.</small></td>
+                                        <td style="padding: 2px; width:37px; text-align:center; border: 1px solid #000;"><small>Rúb.<br>Prof.</small></td>
                                         <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"><small>Data<br>APR/REP</small></td>
-                                        <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"><small>Rúb.<br>Prof.</small></td>
+                                        <td style="padding: 2px; width:37px; text-align:center; border: 1px solid #000;"><small>Rúb.<br>Prof.</small></td>
                                     </tr>
                                     <tr>
                                         <td style="padding: 2px; width:120px; border: 1px solid #000;"><strong>{{ $ak1EFSIName}}</strong><BR><small>{{ $ak1EFSIDescription }}</small></td>
                                         <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;">___/___/___<br>_____</td>
-                                        <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"></td>
+                                        <td style="padding: 2px; width:37px; text-align:center; border: 1px solid #000;"></td>
                                         <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;">___/___/___<br>_____</td>
-                                        <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"></td>
+                                        <td style="padding: 2px; width:37px; text-align:center; border: 1px solid #000;"></td>
                                         <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;">___/___/___<br>_____</td>
-                                        <td style="padding: 2px; width:50px; text-align:center; border: 1px solid #000;"></td>
+                                        <td style="padding: 2px; width:37px; text-align:center; border: 1px solid #000;"></td>
                                     </tr>
                                 @endif
                         </table>
@@ -570,37 +582,26 @@
                             @endif
                         </table>
                         <BR>
-                        <table border="1" style="width: 100%; border-collapse: collapse;">
+                        <table border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
                             <tr>
                                 <td colspan="2" style="padding: 4px;"> 
                                     {!! 'Observações:' !!}
                                 </td>
                             </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
+                            @if ($conclusionCertificationEFSI=="Cursando" && $conclusionCertificationEFSF=="Cursando")
+                                <?php $numLinhas = 4; ?>
+                            @elseif($conclusionCertificationEFSI!="Cursando" && $conclusionCertificationEFSF=="Cursando")
+                                <?php $numLinhas = 4; ?>
+                            @else
+                                <?php $numLinhas = 6; ?>
+                            @endif
+                            @for ($i = 0; $i < $numLinhas; $i++)
+                                <tr>
+                                    <td colspan="2" style="padding: 4px;"> 
+                                        <hr>
+                                    </td>
+                                </tr>
+                            @endfor
                         </table>
                     </div>
                </td>
@@ -745,37 +746,24 @@
                             @endif
                         </table>
                         <BR>
-                        <table border="1" style="width: 100%; border-collapse: collapse;">
+                        <table border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
                             <tr>
                                 <td colspan="2" style="padding: 4px;"> 
                                     {!! 'Observações:' !!}
                                 </td>
                             </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style="padding: 4px;"> 
-                                    <hr>
-                                </td>
-                            </tr>
+                            @if ($conclusionCertificationEMAF=="Cursando")
+                                <?php $numLinhas = 5; ?>
+                            @else
+                                <?php $numLinhas = 7; ?>
+                            @endif
+                            @for ($i = 0; $i < $numLinhas; $i++)
+                                <tr>
+                                    <td colspan="2" style="padding: 4px;"> 
+                                        <hr>
+                                    </td>
+                                </tr>
+                            @endfor
                         </table>
                     </div>
                </td>

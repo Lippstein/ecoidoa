@@ -3,16 +3,22 @@
 @section('content')
     <div class="container">
         <div class="py-2 mb-4 rounded">
-            <h4 class="text-center">CENTRAL DE MATRÍCULA - HISTÓRICO</h4>
+            <h4 class="text-center">CENTRAL DO HISTÓRICO - NEEJACPDV - Nicho: {{ $niche->id }}</h4>
         </div>
+        @if(Auth::user()->level >= 7)
+            <div class="d-flex justify-content-end gap-2 mb-3">
+                <a href="{{ route('users_edit_neejacpdv.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Cadastro</a>
+                <button type="button" class="btn btn-warning btn-md px-4 me-2" onclick="toggleReadonly()">
+                    Habilitar Edição
+                </button>
+                <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info btn-md px-4 me-2">Voltar Lista Perfil</a>
+            </div>
+        @else
+            <div class="d-flex justify-content-end gap-2 mb-3">
+                <a href="{{ route('users_edit_neejacpdv.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Cadastro</a>
+            </div>
+        @endif
 
-        <div class="d-flex justify-content-end gap-2 mb-3">
-            <a href="{{ route('users_edit_neejacpdv.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Dados do Cadastro</a>
-            <button type="button" class="btn btn-warning btn-md px-4 me-2" onclick="toggleReadonly()">
-                Habilitar Edição
-            </button>
-            <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info btn-md px-4 me-2">Voltar Lista Perfil</a>
-        </div>
         <div class="row mb-2">
             <div>
               Perfil (ID): <strong> {{ $userDataFlex->id }} </strong> - Habitat_ID: <strong> {{ $userDataFlex->habitat_id }} </strong> - Niche_ID: <strong> {{ $userDataFlex->niche_id }} </strong> - Niche_Level: <strong> {{ $userDataFlex->niche_level }} </strong>
@@ -37,18 +43,18 @@
                 }
                 $iseNumber = isset($data['iseNumber']) ? $data['iseNumber'] : '0';
 
-                $certificationEFSI = isset($data['certificationEFSI']) ? $data['certificationEFSI'] : 'Ensino Fundamental Séries Iniciais de Educação de Jovens e Adultos'; 
-                $conclusionCertificationEFSI = isset($data['conclusionCertificationEFSI']) ? $data['conclusionCertificationEFSI'] : ''; 
+                $certificationEFSI = isset($data['certificationEFSI']) ? $data['certificationEFSI'] : 'Ensino Fundamental Séries Iniciais'; 
+                $conclusionCertificationEFSI = isset($data['conclusionCertificationEFSI']) ? $data['conclusionCertificationEFSI'] : 'Cursando';
                 $ak1EFSIName = isset($data['ak1EFSIName']) ? $data['ak1EFSIName'] : 'LINGUAGENS E MATEMÁTICA';
                 $ak1EFSIDescription = isset($data['ak1EFSIDescription']) ? $data['ak1EFSIDescription'] : 'Língua Portuguesa e Matemática';
                 $ak1EFSIResult = isset($data['ak1EFSIResult']) ? $data['ak1EFSIResult'] : '';
                 $ak1EFSIConclusion = isset($data['ak1EFSIConclusion']) ? $data['ak1EFSIConclusion'] : '';
                 $ak1EFSIObs = isset($data['ak1EFSIObs']) ? $data['ak1EFSIObs'] : '';
 
-                $certificationEFSF = isset($data['certificationEFSF']) ? $data['certificationEFSF'] : 'Ensino Fundamental Séries Finais de Educação de Jovens e Adultos';
-                $conclusionCertificationEFSF = isset($data['conclusionCertificationEFSF']) ? $data['conclusionCertificationEFSF'] : '';
+                $certificationEFSF = isset($data['certificationEFSF']) ? $data['certificationEFSF'] : 'Ensino Fundamental Séries Finais';
+                $conclusionCertificationEFSF = isset($data['conclusionCertificationEFSF']) ? $data['conclusionCertificationEFSF'] : 'Cursando';
                 $ak1EFSFName = isset($data['ak1EFSFName']) ? $data['ak1EFSFName'] : 'LINGUAGENS';
-                $ak1EFSFDescription = isset($data['ak1EFSFDescription']) ? $data['ak1EFSFDescription'] : 'Língua Portuguesa, Literatura, Língua Inglesa, Arte e Educação Física';
+                $ak1EFSFDescription = isset($data['ak1EFSFDescription']) ? $data['ak1EFSFDescription'] : 'Língua Portuguesa, Língua Inglesa, Arte e Educação Física';
                 $ak1EFSFResult = isset($data['ak1EFSFResult']) ? $data['ak1EFSFResult'] : '';
                 $ak1EFSFConclusion = isset($data['ak1EFSFConclusion']) ? $data['ak1EFSFConclusion'] : '';
                 $ak1EFSFObs = isset($data['ak1EFSFObs']) ? $data['ak1EFSFObs'] : '';
@@ -68,8 +74,8 @@
                 $ak4EFSFConclusion = isset($data['ak4EFSFConclusion']) ? $data['ak4EFSFConclusion'] : '';
                 $ak4EFSFObs = isset($data['ak4EFSFObs']) ? $data['ak4EFSFObs'] : '';
 
-                $certificationEMAF = isset($data['certificationEMAF']) ? $data['certificationEMAF'] : 'Ensino Médio de Educação de Jovens e Adultos';
-                $conclusionCertificationEMAF = isset($data['conclusionCertificationEMAF']) ? $data['conclusionCertificationEMAF'] : '';
+                $certificationEMAF = isset($data['certificationEMAF']) ? $data['certificationEMAF'] : 'Ensino Médio';
+                $conclusionCertificationEMAF = isset($data['conclusionCertificationEMAF']) ? $data['conclusionCertificationEMAF'] : 'Cursando';
                 $ak1EMAFName = isset($data['ak1EMAFName']) ? $data['ak1EMAFName'] : 'LINGUAGENS E SUAS TECNOLOGIAS';
                 $ak1EMAFDescription = isset($data['ak1EMAFDescription']) ? $data['ak1EMAFDescription'] : 'Língua Portuguesa, Literatura, Língua Espanhola, Língua Inglesa, Arte e Educação Física';
                 $ak1EMAFResult = isset($data['ak1EMAFResult']) ? $data['ak1EMAFResult'] : '';
@@ -95,18 +101,18 @@
 
                 $iseNumber = old('iseNumber', $data['iseNumber'] ?? '0');
 
-                $certificationEFSI = old('certificationEFSI', $data['certificationEFSI'] ?? 'Ensino Fundamental Séries Iniciais de Educação de Jovens e Adultos');
-                $conclusionCertificationEFSI = old('conclusionCertificationEFSI', $data['conclusionCertificationEFSI'] ?? '');
+                $certificationEFSI = old('certificationEFSI', $data['certificationEFSI'] ?? 'Ensino Fundamental Séries Iniciais');
+                $conclusionCertificationEFSI = old('conclusionCertificationEFSI', $data['conclusionCertificationEFSI'] ?? 'Cursando');
                 $ak1EFSIName = old('ak1EFSIName', $data['ak1EFSIName'] ?? 'LINGUAGENS E MATEMÁTICA');
                 $ak1EFSIDescription = old('ak1EFSIDescription', $data['ak1EFSIDescription'] ?? 'Língua Portuguesa e Matemática');
                 $ak1EFSIResult = old('ak1EFSIResult', $data['ak1EFSIResult'] ?? '');
                 $ak1EFSIConclusion = old('ak1EFSIConclusion', $data['ak1EFSIConclusion'] ?? '');
                 $ak1EFSIObs = old('ak1EFSIObs', $data['ak1EFSIObs'] ?? '');
                 
-                $certificationEFSF = old('certificationEFSF', $data['certificationEFSF'] ?? 'Ensino Fundamental Séries Finais de Educação de Jovens e Adultos');
-                $conclusionCertificationEFSF = old('conclusionCertificationEFSF', $data['conclusionCertificationEFSF'] ?? '');
+                $certificationEFSF = old('certificationEFSF', $data['certificationEFSF'] ?? 'Ensino Fundamental Séries Finais');
+                $conclusionCertificationEFSF = old('conclusionCertificationEFSF', $data['conclusionCertificationEFSF'] ?? 'Cursando');
                 $ak1EFSFName = old('ak1EFSFName', $data['ak1EFSFName'] ?? 'LINGUAGENS');
-                $ak1EFSFDescription = old('ak1EFSFDescription', $data['ak1EFSFDescription'] ?? 'Língua Portuguesa, Literatura, Língua Inglesa, Arte e Educação Física');
+                $ak1EFSFDescription = old('ak1EFSFDescription', $data['ak1EFSFDescription'] ?? 'Língua Portuguesa, Língua Inglesa, Arte e Educação Física');
                 $ak1EFSFResult = old('ak1EFSFResult', $data['ak1EFSFResult'] ?? '');
                 $ak1EFSFConclusion = old('ak1EFSFConclusion', $data['ak1EFSFConclusion'] ?? '');
                 $ak1EFSFObs = old('ak1EFSFObs', $data['ak1EFSFObs'] ?? '');
@@ -126,8 +132,8 @@
                 $ak4EFSFConclusion = old('ak4EFSFConclusion', $data['ak4EFSFConclusion'] ?? '');
                 $ak4EFSFObs = old('ak4EFSFObs', $data['ak4EFSFObs'] ?? '');
 
-                $certificationEMAF = old('certificationEMAF', $data['certificationEMAF'] ?? 'Ensino Médio de Educação de Jovens e Adultos');
-                $conclusionCertificationEMAF = old('conclusionCertificationEMAF', $data['conclusionCertificationEMAF'] ?? '');
+                $certificationEMAF = old('certificationEMAF', $data['certificationEMAF'] ?? 'Ensino Médio');
+                $conclusionCertificationEMAF = old('conclusionCertificationEMAF', $data['conclusionCertificationEMAF'] ?? 'Cursando');
                 $ak1EMAFName = old('ak1EMAFName', $data['ak1EMAFName'] ?? 'LINGUAGENS E SUAS TECNOLOGIAS');
                 $ak1EMAFDescription = old('ak1EMAFDescription', $data['ak1EMAFDescription'] ?? 'Língua Portuguesa, Literatura, Língua Espanhola, Língua Inglesa, Arte e Educação Física');
                 $ak1EMAFResult = old('ak1EMAFResult', $data['ak1EMAFResult'] ?? '');

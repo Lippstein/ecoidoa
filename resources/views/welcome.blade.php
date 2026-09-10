@@ -30,12 +30,13 @@
                                     <a href="{{ $habitatUrl }}" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
                                         <div style="font-size:14px; font-weight:600; color:#0f172a;">{{ $h->habitat }}</div>
                                     </a>
-                                    <a href="{{ route('nead.show') }}" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
+
+                                    {{-- <a href="{{ route('nead.show') }}" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
                                         <div style="font-size:14px; font-weight:600; color:#0f172a;">NEAD</div>
                                     </a>
                                     <a href="{{ route('darcyvargas.show') }}" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
                                         <div style="font-size:14px; font-weight:600; color:#0f172a;">Darcy Vargas</div>
-                                    </a>
+                                    </a> --}}
                                 @else
                                     <div style="font-size:14px; font-weight:600; color:#0f172a;">{{ $h->habitat }}</div> 
                                 @endif

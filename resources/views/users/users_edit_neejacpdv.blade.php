@@ -88,7 +88,6 @@
         $proof_of_schooling = old('proof_of_schooling', $proof_of_schooling);
         $proof_of_residence = old('proof_of_residence', $proof_of_residence);
 
-
         $data = $user->address_data;
         // Se for string, tenta decodificar e checar erro explícito
         if (is_string($data)) {
@@ -191,14 +190,20 @@
     @endphp
 
     <div class="py-2 mb-4 rounded">
-        <h4 class="text-center">CENTRAL DE MATRÍCULA - CADASTRO</h4>
+        <h4 class="text-center">CENTRAL DE CADASTRO</h4>
     </div>
 
     @if(Auth::user()->level >= 7)
         <div class="d-flex justify-content-end gap-2 mb-3">
-            <a href="{{ route('usersDataFlex_edit.show', $userDataFlex->id) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Dados do Histórico</a>
+            <a href="{{ route('usersDataFlex_edit.show', $userDataFlex->id) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Histórico</a>
             <a href="{{ route('users_create.show') }}" class="btn btn-success btn-md px-4 me-2">Novo Usuário</a>
-            <a href="{{ route('users_list.show') }}" class="btn btn-info btn-md px-4 me-2">Voltar para a Lista</a>
+            <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info btn-md px-4 me-2">Voltar Lista Perfil</a>
+            {{-- <a href="{{ route('users_list.show') }}" class="btn btn-info btn-md px-4 me-2">Voltar para a Lista</a> --}}
+        </div>
+    @else
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a href="{{ route('usersDataFlex_show.show', $userDataFlex->id) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Histórico</a>
+            {{-- <a href="{{ route('usersDataFlex_edit.show', $userDataFlex->id) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Histórico</a> --}}
         </div>
     @endif
 

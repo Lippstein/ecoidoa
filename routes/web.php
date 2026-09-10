@@ -64,8 +64,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/users/users_show/{id}', [UserController::class, 'showUsersForm'])->name('users_show.show');
     Route::get('/users/users_edit/{id}', [UserController::class, 'editUsersForm'])->name('users_edit.show');
     Route::get('/users/users_edit_neejacpdv/{id}/{niche_id}', [UserController::class, 'editUsersEnrollmentForm'])->name('users_edit_neejacpdv.show');
+    Route::get('/users/users_edit_ufcspa5/{id}/{niche_id}', [UserController::class, 'editUsersConcourseForm'])->name('users_edit_ufcspa5.show');
+
     Route::put('/users/users_update/{id}', [UserController::class, 'updateUsersForm'])->name('users_update.show');
     Route::put('/users/users_update_neejacpdv/{id}/{niche_id}', [UserController::class, 'updateUsersEnrollmentForm'])->name('users_update_neejacpdv.show');
+    Route::put('/users/users_update_ufcspa5/{id}/{niche_id}', [UserController::class, 'updateUsersConcourseForm'])->name('users_update_ufcspa5.show');
     Route::delete('/users/users_destroy/{id}', [UserController::class, 'destroyUsersForm'])->name('users_destroy.show');
 
     Route::get('/habitats/habitats_list', [HabitatController::class, 'listHabitatsForm'])->name('habitats_list.show');
@@ -87,6 +90,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/usersDataFlex/usersDataFlex_list/{user_id}', [UsersDataFlexController::class, 'listUsersDataFlexForm'])->name('usersDataFlex_list.show');
     Route::get('/usersDataFlex/usersDataFlex_resultados/{user_id}/{niche_id}', [UsersDataFlexController::class, 'resultadosUsersDataFlexForm'])->name('usersDataFlex_resultados.show');
     Route::get('/usersDataFlex/usersDataFlex_show/{id}', [UsersDataFlexController::class, 'showUsersDataFlexForm'])->name('usersDataFlex_show.show');
+    Route::get('/usersDataFlex/usersDataFlex_content/{id}', [UsersDataFlexController::class, 'contentUsersDataFlexForm'])->name('usersDataFlex_content.show');
     Route::get('/usersDataFlex/usersDataFlex_edit/{id}', [UsersDataFlexController::class, 'editUsersDataFlexForm'])->name('usersDataFlex_edit.show');
     Route::get('/usersDataFlex/usersDataFlex_destroy/{id}', [UsersDataFlexController::class, 'destroyUsersDataFlexForm'])->name('usersDataFlex_destroy.show');
     Route::put('/usersDataFlex/usersDataFlex_update/{id}', [UsersDataFlexController::class, 'updateUsersDataFlexForm'])->name('usersDataFlex_update.show');

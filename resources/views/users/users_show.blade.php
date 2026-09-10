@@ -223,7 +223,19 @@
         </div>
         <strong>Data de Validade:</strong>
         <div>
-             {{ \Carbon\Carbon::parse($valid_to)->format('d/m/Y') }}
+               @php
+               $validadeFormatada = $valid_to;
+
+               if (!empty($valid_to) && $valid_to !== 'Indeterminada') {
+                    try {
+                         $validadeFormatada = \Carbon\Carbon::parse($valid_to)->format('d/m/Y');
+                    } catch (\Throwable $e) {
+                         $validadeFormatada = $valid_to;
+                    }
+               }
+               @endphp
+
+               {{ 'Validade: ' }}{{ $validadeFormatada }}
         </div>
         <strong>CNH:</strong>
         <div>

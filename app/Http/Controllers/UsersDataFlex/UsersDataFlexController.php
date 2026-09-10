@@ -139,6 +139,17 @@ class UsersDataFlexController extends Controller
         return view("usersDataFlex.niche_{$niche->id}.usersDataFlex_edit", compact('userDataFlex', 'user', 'niche'));
     }
 
+    /**
+     * Editar Conteudos.
+     */
+    public function contentUsersDataFlexForm($id)
+    {
+        $userDataFlex = UsersDataFlex::findOrFail($id);
+        $user = \App\Models\User::findOrFail($userDataFlex->user_id);
+        $niche = \App\Models\Niche::findOrFail($userDataFlex->niche_id);
+        return view("usersDataFlex.niche_{$niche->id}.usersDataFlex_content", compact('userDataFlex', 'user', 'niche'));
+    }
+
 
     /**
      * Atualizar profile (user data flex).

@@ -3,11 +3,19 @@
 @section("content")
 <div class="container">
     <div class="py-2 mb-4 rounded">
-        <h4 class="text-center">Visualizar Perfil do Usuário </h4>
+        <h4 class="text-center">CENTRAL DO HISTÓRICO (NEAD XXX)</h4>
     </div>
-    <div class="d-flex justify-content-end gap-2 mb-3">
-        <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info">Voltar Lista Perfis</a>
-    </div>
+    @if (Auth::user()->level >= 5)
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info">Voltar Lista Perfis</a>
+        </div>
+    @else
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a href="{{ route('users_edit_neejacpdv.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Cadastro</a>
+        </div>
+    @endif
+
+   
     <div class="row mb-2">
         <div>
             Perfil (ID): <strong> {{ $userDataFlex->id }} </strong> - Habitat_ID: <strong> {{ $userDataFlex->habitat_id }} </strong> - Niche_ID: <strong> {{ $userDataFlex->niche_id }} </strong>
@@ -237,8 +245,14 @@
         </table>
 
     </div>
-    <div class="d-flex justify-content-end gap-2 mb-3">
-        <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info">Voltar Lista Perfis</a>
-    </div>
+    @if (Auth::user()->level >= 5)
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info">Voltar Lista Perfis</a>
+        </div>
+    @else
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a href="{{ route('users_edit_neejacpdv.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Cadastro</a>
+        </div>
+    @endif
 </div>
 @endsection

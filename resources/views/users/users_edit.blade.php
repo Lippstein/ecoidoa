@@ -83,36 +83,36 @@
                 $data = [];
             }
 
-            $street = isset($data['street']) ? $data['street'] : 'Rua não cadastrada';
-            $number = isset($data['number']) ? $data['number'] : 'Número não cadastrado';
-            $city = isset($data['city']) ? $data['city'] : 'Cidade não cadastrada';
-            $state = isset($data['state']) ? $data['state'] : 'Estado não cadastrado';
-            $zip = isset($data['zip']) ? $data['zip'] : 'CEP não cadastrado';
-            $country = isset($data['country']) ? $data['country'] : 'Brasil';
-            $cellphone = isset($data['cellphone']) ? $data['cellphone'] : 'Celular não cadastrado';
-            $phone = isset($data['phone']) ? $data['phone'] : 'Telefone não cadastrado';
-            $whatsapp = isset($data['whatsapp']) ? $data['whatsapp'] : 'WhatsApp não cadastrado';
-            $telegram = isset($data['telegram']) ? $data['telegram'] : 'Telegram não cadastrado';
-            $facebook = isset($data['facebook']) ? $data['facebook'] : 'Facebook não cadastrado';
-            $instagram = isset($data['instagram']) ? $data['instagram'] : 'Instagram não cadastrado';
+            // $street = isset($data['street']) ? $data['street'] : 'Rua não cadastrada';
+            // $number = isset($data['number']) ? $data['number'] : 'Número não cadastrado';
+            // $city = isset($data['city']) ? $data['city'] : 'Cidade não cadastrada';
+            // $state = isset($data['state']) ? $data['state'] : 'Estado não cadastrado';
+            // $zip = isset($data['zip']) ? $data['zip'] : 'CEP não cadastrado';
+            // $country = isset($data['country']) ? $data['country'] : 'Brasil';
+            // $cellphone = isset($data['cellphone']) ? $data['cellphone'] : 'Celular não cadastrado';
+            // $phone = isset($data['phone']) ? $data['phone'] : 'Telefone não cadastrado';
+            // $whatsapp = isset($data['whatsapp']) ? $data['whatsapp'] : 'WhatsApp não cadastrado';
+            // $telegram = isset($data['telegram']) ? $data['telegram'] : 'Telegram não cadastrado';
+            // $facebook = isset($data['facebook']) ? $data['facebook'] : 'Facebook não cadastrado';
+            // $instagram = isset($data['instagram']) ? $data['instagram'] : 'Instagram não cadastrado';
             
-            $street = old('street', $street);
-            $number = old('number', $number);
-            $city = old('city', $city);
-            $state = old('state', $state);
-            $zip = old('zip', $zip);
-            $country = old('country', $country);
-            $cellphone = old('cellphone', $cellphone);
-            $phone = old('phone', $phone);
-            $whatsapp = old('whatsapp', $whatsapp);
-            $telegram = old('telegram', $telegram);
-            $facebook = old('facebook', $facebook);
-            $instagram = old('instagram', $instagram);
+            // $street = old('street', $street);
+            // $number = old('number', $number);
+            // $city = old('city', $city);
+            // $state = old('state', $state);
+            // $zip = old('zip', $zip);
+            // $country = old('country', $country);
+            // $cellphone = old('cellphone', $cellphone);
+            // $phone = old('phone', $phone);
+            // $whatsapp = old('whatsapp', $whatsapp);
+            // $telegram = old('telegram', $telegram);
+            // $facebook = old('facebook', $facebook);
+            // $instagram = old('instagram', $instagram);
 
         @endphp
         {{-- {{ $street }}, {{ $number }} - {{ $city }} - {{ $state }} - {{ $zip }} - {{ $country }} --}}
 
-        <div class="row mb-2">
+        {{-- <div class="row mb-2">
                 <label for="street" class="col-sm-1 col-form-label"><strong>Rua:</strong></label>
                 <div class="col">
                     <input type="text" class="form-control" id="street" name="street" value="{{ $street }}" required autofocus>
@@ -183,7 +183,7 @@
             <div class="col">
                 <input type="text" class="form-control" id="instagram" name="instagram" value="{{ $instagram }}" required autofocus>
             </div>
-        </div>
+        </div> --}}
         <div class="py-2 mb-4 rounded">
             <h6 class="text-center">Editar Documentos do Usuário</h6>
             <hr style="margin:8px 0; opacity:.3;">
@@ -218,47 +218,47 @@
                 $dataDoc = [];
             }
 
-            $type = isset($dataDoc['type']) ? $dataDoc['type'] : 'Tipo de documento não cadastrado';
-            $doc_number = isset($dataDoc['doc_number']) ? $dataDoc['doc_number'] : 'Número de documento não cadastrado';
-            $issuer = isset($dataDoc['issuer']) ? $dataDoc['issuer'] : 'Órgão emissor não cadastrado';
-            $birth = isset($dataDoc['birth']) ? $dataDoc['birth'] : 'Data de nascimento não cadastrada';
-            $birthplace = isset($dataDoc['birthplace']) ? $dataDoc['birthplace'] : 'Local de nascimento não cadastrado';
-            $nationality = isset($dataDoc['nationality']) ? $dataDoc['nationality'] : 'Nacionalidade não cadastrada';
-            $issue_date = isset($dataDoc['issue_date']) ? $dataDoc['issue_date'] : 'Data de emissão não cadastrada';
-            $valid_to = isset($dataDoc['valid_to']) ? $dataDoc['valid_to'] : 'Data de fim de validade não cadastrada';
-            $cnh = isset($dataDoc['cnh']) ? $dataDoc['cnh'] : 'CNH não cadastrada';
-            $rg = isset($dataDoc['rg']) ? $dataDoc['rg'] : 'RG não cadastrado';
+            // $type = isset($dataDoc['type']) ? $dataDoc['type'] : 'Tipo de documento não cadastrado';
+            // $doc_number = isset($dataDoc['doc_number']) ? $dataDoc['doc_number'] : 'Número de documento não cadastrado';
+            // $issuer = isset($dataDoc['issuer']) ? $dataDoc['issuer'] : 'Órgão emissor não cadastrado';
+            // $birth = isset($dataDoc['birth']) ? $dataDoc['birth'] : 'Data de nascimento não cadastrada';
+            // $birthplace = isset($dataDoc['birthplace']) ? $dataDoc['birthplace'] : 'Local de nascimento não cadastrado';
+            // $nationality = isset($dataDoc['nationality']) ? $dataDoc['nationality'] : 'Nacionalidade não cadastrada';
+            // $issue_date = isset($dataDoc['issue_date']) ? $dataDoc['issue_date'] : 'Data de emissão não cadastrada';
+            // $valid_to = isset($dataDoc['valid_to']) ? $dataDoc['valid_to'] : 'Data de fim de validade não cadastrada';
+            // $cnh = isset($dataDoc['cnh']) ? $dataDoc['cnh'] : 'CNH não cadastrada';
+            // $rg = isset($dataDoc['rg']) ? $dataDoc['rg'] : 'RG não cadastrado';
             $cpf = isset($dataDoc['cpf']) ? $dataDoc['cpf'] : 'CPF não cadastrado';
-            $workcard = isset($dataDoc['workcard']) ? $dataDoc['workcard'] : 'Carteira de trabalho não cadastrada';
-            $election = isset($dataDoc['election']) ? $dataDoc['election'] : 'Título de eleitor não cadastrado';
-            $passport = isset($dataDoc['passport']) ? $dataDoc['passport'] : 'Passaporte não cadastrado';  
-            $mother = isset($dataDoc['mother']) ? $dataDoc['mother'] : 'Nome da mãe não cadastrado';
-            $father = isset($dataDoc['father']) ? $dataDoc['father'] : 'Nome do pai não cadastrado';
-            $marital = isset($dataDoc['marital']) ? $dataDoc['marital'] : 'Estado civil não cadastrado';
-            $profession = isset($dataDoc['profession']) ? $dataDoc['profession'] : 'Profissão não cadastrada';
-            $gender = isset($dataDoc['gender']) ? $dataDoc['gender'] : 'Sexo não cadastrado';
+            // $workcard = isset($dataDoc['workcard']) ? $dataDoc['workcard'] : 'Carteira de trabalho não cadastrada';
+            // $election = isset($dataDoc['election']) ? $dataDoc['election'] : 'Título de eleitor não cadastrado';
+            // $passport = isset($dataDoc['passport']) ? $dataDoc['passport'] : 'Passaporte não cadastrado';  
+            // $mother = isset($dataDoc['mother']) ? $dataDoc['mother'] : 'Nome da mãe não cadastrado';
+            // $father = isset($dataDoc['father']) ? $dataDoc['father'] : 'Nome do pai não cadastrado';
+            // $marital = isset($dataDoc['marital']) ? $dataDoc['marital'] : 'Estado civil não cadastrado';
+            // $profession = isset($dataDoc['profession']) ? $dataDoc['profession'] : 'Profissão não cadastrada';
+            // $gender = isset($dataDoc['gender']) ? $dataDoc['gender'] : 'Sexo não cadastrado';
 
-            $type = old('type', $type);
-            $doc_number = old('doc_number', $doc_number);
-            $issuer = old('issuer', $issuer);
-            $birth = old('birth', $birth);
-            $birthplace = old('birthplace', $birthplace);
-            $nationality = old('nationality', $nationality);
-            $issue_date = old('issue_date', $issue_date);
-            $valid_to = old('valid_to', $valid_to);
-            $cnh = old('cnh', $cnh);
-            $rg = old('rg', $rg);
+            // $type = old('type', $type);
+            // $doc_number = old('doc_number', $doc_number);
+            // $issuer = old('issuer', $issuer);
+            // $birth = old('birth', $birth);
+            // $birthplace = old('birthplace', $birthplace);
+            // $nationality = old('nationality', $nationality);
+            // $issue_date = old('issue_date', $issue_date);
+            // $valid_to = old('valid_to', $valid_to);
+            // $cnh = old('cnh', $cnh);
+            // $rg = old('rg', $rg);
             $cpf = old('cpf', $cpf);
-            $workcard = old('workcard', $workcard);
-            $election = old('election', $election);
-            $passport = old('passport', $passport);
-            $mother = old('mother', $mother);
-            $father = old('father', $father);
-            $marital = old('marital', $marital);
-            $profession = old('profession', $profession);
-            $gender = old('gender', $gender);
+            // $workcard = old('workcard', $workcard);
+            // $election = old('election', $election);
+            // $passport = old('passport', $passport);
+            // $mother = old('mother', $mother);
+            // $father = old('father', $father);
+            // $marital = old('marital', $marital);
+            // $profession = old('profession', $profession);
+            // $gender = old('gender', $gender);
         @endphp
-        <div class="row mb-2">
+        {{-- <div class="row mb-2">
             <label for="type" class="col-sm-2 col-form-label"><strong>Tipo de Documento:</strong></label>
             <div class="col">
                 <input type="text" class="form-control" id="type" name="type" value="{{ $type }}" required autofocus>
@@ -317,14 +317,14 @@
             <div class="col">
                 <input type="text" class="form-control" id="rg" name="rg" value="{{ $rg }}" required autofocus>
             </div>
-        </div>
+        </div> --}}
         <div class="row mb-2">
             <label for="cpf" class="col-sm-2 col-form-label"><strong>CPF:</strong></label>
             <div class="col">
                 <input type="text" class="form-control" id="cpf" name="cpf" value="{{ $cpf }}" required autofocus>
             </div>
         </div>
-        <div class="row mb-2">
+        {{-- <div class="row mb-2">
             <label for="workcard" class="col-sm-2 col-form-label"><strong>Cart. Trabalho:</strong></label>
             <div class="col">
                 <input type="text" class="form-control" id="workcard" name="workcard" value="{{ $workcard }}" required autofocus>
@@ -371,7 +371,7 @@
             <div class="col">
                 <input type="text" class="form-control" id="gender" name="gender" value="{{ $gender }}" required autofocus>
             </div>
-        </div>
+        </div> --}}
         <div class="row mb-3">
             <button type="submit" class="btn btn-primary">Atualizar</button>
         </div>

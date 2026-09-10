@@ -3,17 +3,19 @@
 @section('content')
     <div class="container">
         <div class="py-2 mb-4 rounded">
-            <h4 class="text-center">Editar Perfil do Usuário - Nicho {{ $niche->id }}</h4>
+            <h4 class="text-center">CENTRAL DE RATEIO - UFCSPA5 - Nicho: {{ $niche->id }}</h4>
         </div>
         <div class="d-flex justify-content-end gap-2 mb-3">
             @if (Auth::user()->level >= 5)
+                <a href="{{ route('users_edit_ufcspa5.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Cadastro</a>
+                <a href="{{ route('usersDataFlex_resultados.show', ['user_id' => $userDataFlex->user_id, 'niche_id' => $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Resultados</a>
                 <button type="button" class="btn btn-warning" onclick="toggleReadonly()">
                     Habilitar Edição
                 </button>
                 <a href="{{ route('usersDataFlex_list.show', $userDataFlex->user_id) }}" class="btn btn-info">Lista de Perfis</a>
-                <a href="{{ route('usersDataFlex_resultados.show', ['user_id' => $userDataFlex->user_id, 'niche_id' => $userDataFlex->niche_id]) }}" class="btn btn-info">Resultados</a>
             @else
-                <a href="{{ route('usersDataFlex_resultados.show', ['user_id' => $userDataFlex->user_id, 'niche_id' => $userDataFlex->niche_id]) }}" class="btn btn-info">Resultados</a>
+                <a href="{{ route('users_edit_ufcspa5.show', [$userDataFlex->user_id, $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Cadastro</a>
+                <a href="{{ route('usersDataFlex_resultados.show', ['user_id' => $userDataFlex->user_id, 'niche_id' => $userDataFlex->niche_id]) }}" class="btn btn-warning btn-md fw-bold px-4 me-2">Resultados</a>
             @endif
         </div>
         <div class="row mb-2">

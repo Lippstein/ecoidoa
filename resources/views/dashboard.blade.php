@@ -63,7 +63,7 @@
                                 </h5>
                                 <p class="lead mb-4">Aqui, respeitamos o seu tempo e valorizamos a sua história.<br> 
                                     Transforme a sua vida e conquiste novas oportunidades profissionais através dos estudos.</p>
-                                <a href="#mamtricula" class="btn btn-warning btn-lg fw-bold px-4 me-2">Quero Estudar</a>
+                                <a href="{{ route('usersDataFlex_content.show', $item->id) }}" class="btn btn-warning btn-lg fw-bold px-4 me-2">Quero Estudar</a>
                                 @if($iseNumber == '0')
                                     <a href="{{ route('users_edit_neejacpdv.show', [$item->user_id, $item->niche_id]) }}" class="btn btn-warning btn-lg fw-bold px-4 me-2">Quero finalizar minha Matrícula</a>
                                 @endif
@@ -112,7 +112,8 @@
                                     Grupo de Rateio Entre Amigos - UFCSPA-5<br>
                                 </h5>
                                 <p class="lead mb-4">Aqui, proporcionamos momentos de descontração, diversão, hobbies compartilhados e alívio do estresse do cotidiano.</p>
-                                <a href="#mamtricula" class="btn btn-warning btn-lg fw-bold px-4 me-2">Acessar</a>
+                                <a href="{{ route('usersDataFlex_edit.show', $item->id) }}" class="btn btn-warning btn-lg fw-bold px-4 me-2">Acessar</a>
+                                {{-- <a href="#mamtricula" class="btn btn-warning btn-lg fw-bold px-4 me-2">Acessar</a> --}}
                                 {{-- <a href="#sobre" class="btn btn-warning btn-lg fw-bold px-4 me-2">Conhecer o Grupo</a> --}}
                                 <p></p>
                             </div>
