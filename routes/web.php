@@ -13,8 +13,8 @@ use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Habitats\HabitatController;
 use App\Http\Controllers\Niches\NicheController;
 use App\Http\Controllers\Terms\TesauroController;
-use App\Models\Habitat;
 use App\Http\Controllers\PdfController;
+use App\Http\Controllers\EvaluationRequestController;
 
 
 // Formulário de login
@@ -53,6 +53,13 @@ Route::view('/darcyvargas', 'darcyvargas.index')->name('darcyvargas.show');
 Route::middleware(['auth', 'verified'])->group(function () {
     // Rota de dashboard protegida
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+
+    Route::get('/avaliacoes', [EvaluationRequestController::class, 'index'])->name('evaluations.index');
+    Route::post('/avaliacoes/solicitar-inicio', [EvaluationRequestController::class, 'store'])->name('evaluations.store');
+    Route::get('/avaliacoes/solicitacoes', [EvaluationRequestController::class, 'requests'])->name('evaluations.requests');
+    Route::post('/avaliacoes/{id}/autorizar-inicio', [EvaluationRequestController::class, 'authorizeStart'])->name('evaluations.authorize-start');
+    Route::post('/avaliacoes/{id}/solicitar-encerramento', [EvaluationRequestController::class, 'requestFinish'])->name('evaluations.request-finish');
+    Route::post('/avaliacoes/{id}/finalizar', [EvaluationRequestController::class, 'finalize'])->name('evaluations.finalize');
 
     // Formulário de escolha de nicho
     Route::get('/habitats_niches', [UsersDataFlexController::class, 'showHabitatsNichesForm'])->name('habitats_niches.show');

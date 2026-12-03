@@ -44,6 +44,9 @@
                                 </ul>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link" href="{{ route('evaluations.requests') }}">Solicitações de avaliações</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" href="#">Pricing</a>
                             </li>
                         @endif

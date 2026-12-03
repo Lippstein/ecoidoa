@@ -59,3 +59,9 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Fluxo de avaliações
+
+Alunos autenticados com nível inferior a 5 podem solicitar o início de uma avaliação em **Realizar Avaliação** no dashboard. Professores e demais contas com nível 5 ou superior acompanham os pedidos em **Solicitações de avaliações**, autorizam o início e, depois que o aluno solicitar o encerramento, registram a nota final de 0 a 10.
+
+Após atualizar o código, aplique a migration com `php artisan migrate`. As avaliações concluídas permanecem no histórico do aluno com a nota registrada.

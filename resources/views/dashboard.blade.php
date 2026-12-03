@@ -68,7 +68,7 @@
                                     <a href="{{ route('users_edit_neejacpdv.show', [$item->user_id, $item->niche_id]) }}" class="btn btn-warning btn-lg fw-bold px-4 me-2">Quero finalizar minha Matrícula</a>
                                 @endif
                                 @if($iseNumber != '0')
-                                    <a href="#mamtricula" class="btn btn-warning btn-lg fw-bold px-4 me-2">Realizar Avaliação</a>
+                                    <a href="{{ route('evaluations.index') }}" class="btn btn-warning btn-lg fw-bold px-4 me-2">Realizar Avaliação</a>
                                 @endif
                                 <a href="#sobre" class="btn btn-warning btn-lg fw-bold px-4 me-2">Conhecer a Escola</a>
                                 <p></p>
